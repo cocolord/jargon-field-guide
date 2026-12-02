@@ -1,0 +1,17 @@
+name: 补充或纠正词条
+description: 分享可公开的工程术语、示例或纠错
+title: "[词条] "
+body:
+  - type: input
+    id: term
+    attributes:
+      label: 词语
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 解释、公开来源或原创例句
+      description: 请勿提交公司内部文本、个人信息或无权公开的内容。
+    validations:
+      required: true

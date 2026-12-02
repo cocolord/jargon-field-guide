@@ -1,0 +1,576 @@
+[
+  {
+    "term": "爆炸半径",
+    "pinyin": "bào zhà bàn jìng",
+    "english": "blast radius",
+    "category": "可靠性",
+    "plain": "一次故障会影响哪些人、哪些功能？",
+    "definition": "用来估计某个故障或变更的影响边界，单位可以是租户、区域或流量占比。",
+    "example": "把图片服务的新版先发到一个区域。即使新版本失败，其他区域仍能正常上传。",
+    "note": "先说影响对象，再说范围；它不是物理距离。",
+    "related": [
+      "护栏",
+      "旁路"
+    ]
+  },
+  {
+    "term": "编排",
+    "pinyin": "biān pái",
+    "english": "orchestration",
+    "category": "工作流",
+    "plain": "把几件事按依赖关系安排好。",
+    "definition": "协调多个步骤，安排顺序、并发和错误分支。",
+    "example": "两个数据源可同时抓取，但要等两份数据都到齐才生成周报。",
+    "note": "步骤互相独立时，不必为了“编排”而串起来。",
+    "related": [
+      "扇出",
+      "扇入"
+    ]
+  },
+  {
+    "term": "闭环",
+    "pinyin": "bì huán",
+    "english": "closed loop",
+    "category": "协作写作",
+    "plain": "不是交出去就完了，还要看结果。",
+    "definition": "用检查和反馈把一次行动跟它的验收条件接起来。",
+    "example": "告警处理完，由值班同事复查数值是否恢复；没有恢复就保留工单。",
+    "note": "下次谁看、拿什么验收，比写“形成闭环”更有用。",
+    "related": [
+      "台账",
+      "探针"
+    ]
+  },
+  {
+    "term": "裁决",
+    "pinyin": "cái jué",
+    "english": "decision; adjudication; arbitration",
+    "category": "协作写作",
+    "plain": "几种说法打架时，按约定定一个结果。",
+    "definition": "对互相冲突的结果或建议作出最终判断。",
+    "example": "两套库存服务给出不同数字，结算按仓库的实盘记录走。",
+    "note": "写清决策者和依据；如果证据不足，也可以维持未决。",
+    "related": [
+      "单一事实源",
+      "契约"
+    ]
+  },
+  {
+    "term": "槽位",
+    "pinyin": "cáo wèi",
+    "english": "slot",
+    "category": "工作流",
+    "plain": "一个事先留好的位置或名额。",
+    "definition": "用整数描述可供任务占用的容量，或用作待填位置。",
+    "example": "渲染器只发六张工作票，拿到票的任务才能渲染，结束就归还。",
+    "note": "一个执行名额不一定对应一个线程。",
+    "related": [
+      "在飞",
+      "水位"
+    ]
+  },
+  {
+    "term": "单一事实源",
+    "pinyin": "dān yī shì shí yuán",
+    "english": "single source of truth; SSOT",
+    "category": "数据",
+    "plain": "几份记录不一致时，选定哪份说了算。",
+    "definition": "对一种业务事实指定权威记录；索引、缓存和报表可以是派生视图。",
+    "example": "商品是否下架看商品库，搜索页还没更新也不能再结账。",
+    "note": "权威来源不等于只有一份副本。",
+    "related": [
+      "台账",
+      "状态漂移"
+    ]
+  },
+  {
+    "term": "兜底",
+    "pinyin": "dōu dǐ",
+    "english": "fallback",
+    "category": "可靠性",
+    "plain": "常规办法用不了，就走事先留好的备选。",
+    "definition": "约定主路径失效条件和备用响应。",
+    "example": "推荐服务没有及时答复，就展示编辑精选，不让整页空白。",
+    "note": "备选也失败时要有明确结果，别静默当作成功。",
+    "related": [
+      "逃生通道",
+      "护栏"
+    ]
+  },
+  {
+    "term": "对齐",
+    "pinyin": "duì qí",
+    "english": "alignment",
+    "category": "协作写作",
+    "plain": "确认大家说的是同一回事。",
+    "definition": "让两边采用相同定义、格式或验收预期。",
+    "example": "销售和财务约定“新增用户”按付首单的人算，不按注册数算。",
+    "note": "一句“已对齐”替代不了具体的定义。",
+    "related": [
+      "语义一致性",
+      "显式契约"
+    ]
+  },
+  {
+    "term": "护栏",
+    "pinyin": "hù lán",
+    "english": "guardrail; guardrails",
+    "category": "可靠性",
+    "plain": "提前划线，超出范围就拦住。",
+    "definition": "用阈值、范围或权限限制操作的后果。",
+    "example": "实验组的失败率翻倍，系统暂停把更多用户切过去。",
+    "note": "要讲清触发后是告警、暂停还是回滚。",
+    "related": [
+      "爆炸半径",
+      "门控"
+    ]
+  },
+  {
+    "term": "夹具",
+    "pinyin": "jiā jù",
+    "english": "fixture; test fixture",
+    "category": "测试",
+    "plain": "给测试准备一套可重复用的起点。",
+    "definition": "为测试创建和清理输入数据、资源以及运行前置条件。",
+    "example": "每个测试先建一份临时目录，跑完由同一段代码移除。",
+    "note": "夹具准备条件；mock 模拟一个依赖的行为。",
+    "related": [
+      "探针",
+      "生命周期治理"
+    ]
+  },
+  {
+    "term": "静默期",
+    "pinyin": "jìng mò qī",
+    "english": "quiescent period",
+    "category": "可靠性",
+    "plain": "等还在用旧东西的操作都过完。",
+    "definition": "在明确没有相关访问、或访问跨过指定安全点后执行变更。",
+    "example": "旧缓存准备销毁时，先观察读者都完成上一轮，再回收。",
+    "note": "没有流量多久不是通用标准；按系统约定判断。",
+    "related": [
+      "排空",
+      "在飞"
+    ]
+  },
+  {
+    "term": "纪元",
+    "pinyin": "jì yuán",
+    "english": "epoch; term; generation",
+    "category": "分布式",
+    "plain": "给当前代编个号，让过时消息能被认出来。",
+    "definition": "给领导权或系统阶段分代，以便比较操作所属于的时期。",
+    "example": "任务从第 7 代迁到第 8 代后，第 7 代迟来的状态不再覆盖新状态。",
+    "note": "机器学习里 epoch 常指一轮遍历，不是这里的代次。",
+    "related": [
+      "栅栏",
+      "脑裂"
+    ]
+  },
+  {
+    "term": "句柄",
+    "pinyin": "jù bǐng",
+    "english": "handle",
+    "category": "工作流",
+    "plain": "手里拿一个编号，用它找到东西。",
+    "definition": "程序通过一个标识操作底层资源，而不是直接使用资源内部结构。",
+    "example": "启动后台任务返回 task_42；之后用这个编号读状态。",
+    "note": "能猜到编号不应该等于有操作权限。",
+    "related": [
+      "契约",
+      "游标"
+    ]
+  },
+  {
+    "term": "锚点",
+    "pinyin": "máo diǎn",
+    "english": "anchor",
+    "category": "数据",
+    "plain": "先确定参照，再找跟它有关的记录。",
+    "definition": "可用于定位内容或关联记录的稳定标识、位置或事件。",
+    "example": "以账单编号找到对应付款、退款与通知。",
+    "note": "能不能唯一定位，要看标识的范围与寿命。",
+    "related": [
+      "台账",
+      "透传"
+    ]
+  },
+  {
+    "term": "门控",
+    "pinyin": "mén kòng",
+    "english": "gating; gate",
+    "category": "工作流",
+    "plain": "先过检查，再做下一步。",
+    "definition": "用明确的条件决定是否允许执行某一步。",
+    "example": "演示环境的自动部署只有测试通过才启动。",
+    "note": "如果多个执行者都能过门，要另行防止竞争。",
+    "related": [
+      "护栏",
+      "契约"
+    ]
+  },
+  {
+    "term": "墓碑",
+    "pinyin": "mù bēi",
+    "english": "tombstone; delete marker",
+    "category": "数据",
+    "plain": "给删除留个可同步的标记。",
+    "definition": "在有副本或增量读取的系统里，保留关于删除的记录，直到可以安全回收。",
+    "example": "离线笔记重新连线时读到项目的删除标记，不会把手里的旧笔记重新上传。",
+    "note": "逻辑删除与磁盘上已无任何历史副本不是一回事。",
+    "related": [
+      "状态漂移",
+      "游标"
+    ]
+  },
+  {
+    "term": "脑裂",
+    "pinyin": "nǎo liè",
+    "english": "split-brain; split brain",
+    "category": "分布式",
+    "plain": "两个地方都把自己当成了唯一的主。",
+    "definition": "系统分区后有多个执行者同时主张排他的权限，可能产生互相冲突的状态。",
+    "example": "两台机器失去联系后都向同一份库存写入，出现两个不同的余额。",
+    "note": "短暂断网不一定造成脑裂；关键是双方是否还能做排他操作。",
+    "related": [
+      "栅栏",
+      "纪元"
+    ]
+  },
+  {
+    "term": "排空",
+    "pinyin": "pái kōng",
+    "english": "drain; draining",
+    "category": "可靠性",
+    "plain": "不再接单，先处理掉现在手上的。",
+    "definition": "停止分配新的请求，并等已有请求完成、取消或迁走。",
+    "example": "维护负载均衡节点前摘掉它的入口，给正在下载的连接留两分钟。",
+    "note": "超时后怎么处置必须事先定义。",
+    "related": [
+      "在飞",
+      "静默期"
+    ]
+  },
+  {
+    "term": "旁路",
+    "pinyin": "páng lù",
+    "english": "bypass; side path",
+    "category": "工作流",
+    "plain": "跳过一道工序，或者另外开一条支线。",
+    "definition": "在主路径以外处理数据，或绕开一段已有处理。",
+    "example": "用户仍立即拿到报表，附加统计由后台支线慢慢算。",
+    "note": "附加处理与绕过校验是两码事，方案里要写明。",
+    "related": [
+      "影子流量",
+      "兜底"
+    ]
+  },
+  {
+    "term": "墙钟",
+    "pinyin": "qiáng zhōng",
+    "english": "wall clock; wall-clock time",
+    "category": "数据",
+    "plain": "真实时刻，或从开始到结束过了多长时间。",
+    "definition": "wall clock 常指日历时间；性能报告里的 wall-clock time 常指包含等待的总耗时。",
+    "example": "写日志记下几点几分；统计一次调用耗时用单调时钟。",
+    "note": "系统时间可能校正，不要拿它直接算本机超时。",
+    "related": [
+      "台账",
+      "租约"
+    ]
+  },
+  {
+    "term": "契约",
+    "pinyin": "qì yuē",
+    "english": "contract",
+    "category": "协作写作",
+    "plain": "接口两边约好彼此该做什么。",
+    "definition": "定义调用双方可依赖的输入、输出、错误与行为。",
+    "example": "调用方传入版本号；遇到冲突时服务返回 409，而不是覆盖。",
+    "note": "文档、类型、校验和测试都能承载契约。",
+    "related": [
+      "显式契约",
+      "语义一致性"
+    ]
+  },
+  {
+    "term": "扇出",
+    "pinyin": "shàn chū",
+    "english": "fan-out; scatter",
+    "category": "工作流",
+    "plain": "一个入口往多个方向发活。",
+    "definition": "按复制或分片把请求或任务交给多个下游。",
+    "example": "生成缩略图时，三个不同尺寸交给三个执行者处理。",
+    "note": "小请求经扇出也可能产生很高的下游负担。",
+    "related": [
+      "扇入",
+      "槽位"
+    ]
+  },
+  {
+    "term": "扇入",
+    "pinyin": "shàn rù",
+    "english": "fan-in; gather",
+    "category": "工作流",
+    "plain": "把多个方向的结果收回来。",
+    "definition": "把多路数据合到一个步骤，按约定输出整合结果。",
+    "example": "收齐各站点的温度后生成区域摘要，缺测站点单独列出来。",
+    "note": "汇合不一定要求等齐；要写清允许缺几路。",
+    "related": [
+      "扇出",
+      "编排"
+    ]
+  },
+  {
+    "term": "哨兵",
+    "pinyin": "shào bīng",
+    "english": "sentinel; watcher",
+    "category": "可靠性",
+    "plain": "由一个专门角色持续盯着异常。",
+    "definition": "监视关键服务或状态变化，并按规则告警或推动处理。",
+    "example": "监测任务发现备份六小时没更新，向值班人员发提醒。",
+    "note": "是否能自动切主取决于具体系统，不能由名字推断。",
+    "related": [
+      "探针",
+      "脑裂"
+    ]
+  },
+  {
+    "term": "生命周期治理",
+    "pinyin": "shēng mìng zhōu qī zhì lǐ",
+    "english": "lifecycle management",
+    "category": "协作写作",
+    "plain": "把创建、使用和清理各阶段的责任定下来。",
+    "definition": "为某类资源规定何时创建、如何维护、何时停用或删除。",
+    "example": "预览站创建后自动分配地址，合并时停站，隔天删掉临时文件。",
+    "note": "只做了一项清理工作，就直接写那一项。",
+    "related": [
+      "句柄",
+      "租约"
+    ]
+  },
+  {
+    "term": "收敛",
+    "pinyin": "shōu liǎn",
+    "english": "convergence; consolidation",
+    "category": "协作写作",
+    "plain": "让分散做法变少，或让结果趋于稳定。",
+    "definition": "逐步靠近目标状态；在重构语境也可指合并重复实现。",
+    "example": "四个服务原本各配一套入参校验，后来改用共同的校验函数。",
+    "note": "写出哪些做法要保留，哪些要合并或下线。",
+    "related": [
+      "下沉",
+      "对齐"
+    ]
+  },
+  {
+    "term": "双臂实验",
+    "pinyin": "shuāng bì shí yàn",
+    "english": "two-arm experiment; A/B test",
+    "category": "测试",
+    "plain": "挑两组，用两种办法，然后比较。",
+    "definition": "用两个实验分支比较设置或策略的结果。",
+    "example": "用同一份历史问题，比较两种检索策略的正确率和耗时。",
+    "note": "两组未必随机；如何分组、统计多久需要另外说明。",
+    "related": [
+      "护栏",
+      "语义一致性"
+    ]
+  },
+  {
+    "term": "水位",
+    "pinyin": "shuǐ wèi",
+    "english": "backlog level; watermark",
+    "category": "数据",
+    "plain": "用一个值表示堆了多少，或走到了哪儿。",
+    "definition": "根据场景表示积压、利用率或处理边界；事件时间水印是另一个更具体的概念。",
+    "example": "待生成报告超过五百份就告警，已处理到哪个编号另记。",
+    "note": "报告里同时写上单位和计算口径。",
+    "related": [
+      "在飞",
+      "游标"
+    ]
+  },
+  {
+    "term": "台账",
+    "pinyin": "tái zhàng",
+    "english": "ledger; register",
+    "category": "数据",
+    "plain": "留一份可以逐项核对的明细。",
+    "definition": "按对象记录状态、关键动作与时间的可查集合。",
+    "example": "为每份导入文件保存来源、处理批次、失败行数和验收状态。",
+    "note": "明细表不天然防篡改，也不一定是权威来源。",
+    "related": [
+      "单一事实源",
+      "锚点"
+    ]
+  },
+  {
+    "term": "探针",
+    "pinyin": "tàn zhēn",
+    "english": "probe; health check",
+    "category": "测试",
+    "plain": "用一个小检查问问系统是否正常。",
+    "definition": "发出轻量请求或读取指标来观测某个具体状态。",
+    "example": "就绪检查确认实例已经加载索引，再放它进入服务池。",
+    "note": "活着、能接活和业务结果正确是不同标准。",
+    "related": [
+      "哨兵",
+      "门控"
+    ]
+  },
+  {
+    "term": "逃生通道",
+    "pinyin": "táo shēng tōng dào",
+    "english": "escape hatch; emergency fallback",
+    "category": "可靠性",
+    "plain": "自动流程走不下去时有办法停下或交给人。",
+    "definition": "为例外情况提供受控替代路径，例如暂停自动操作或手动复核。",
+    "example": "自动退款出现异常时，操作员暂停批处理，逐笔核对已发送请求。",
+    "note": "明确适用人、时限和留痕，不是随意跳过权限。",
+    "related": [
+      "兜底",
+      "旁路"
+    ]
+  },
+  {
+    "term": "透传",
+    "pinyin": "tòu chuán",
+    "english": "pass-through; propagation",
+    "category": "工作流",
+    "plain": "中间转了一手，但指定信息没改。",
+    "definition": "把约定的字段保留其原意传到下游。",
+    "example": "前门接到的追踪编号一路传给发图服务，用来拼日志。",
+    "note": "哪些值可转发应列明；别把敏感头一并转过去。",
+    "related": [
+      "锚点",
+      "契约"
+    ]
+  },
+  {
+    "term": "下沉",
+    "pinyin": "xià chén",
+    "english": "move to a lower layer; extract into shared library",
+    "category": "协作写作",
+    "plain": "把重复的活移到大家都用的那一层。",
+    "definition": "将一项能力从上层业务移入通用组件，或交给更靠近资源的一层。",
+    "example": "三个导出页面改用同一个流式写文件库。",
+    "note": "公共化也会绑定调用方；先确认需求确实一致。",
+    "related": [
+      "收敛",
+      "编排"
+    ]
+  },
+  {
+    "term": "显式契约",
+    "pinyin": "xiǎn shì qì yuē",
+    "english": "explicit contract",
+    "category": "协作写作",
+    "plain": "那些原来靠猜的约定，现在可以查和测。",
+    "definition": "把接口或跨模块约束具体写成类型、规则、示例或测试。",
+    "example": "分页接口说明 token 有效多久、失效返回什么以及怎样重新开始。",
+    "note": "只命名为“契约”并没有使它可验证。",
+    "related": [
+      "契约",
+      "游标"
+    ]
+  },
+  {
+    "term": "影子流量",
+    "pinyin": "yǐng zi liú liàng",
+    "english": "shadow traffic; traffic mirroring",
+    "category": "测试",
+    "plain": "旧系统照常答，新系统在旁边试题。",
+    "definition": "复制一部分输入给候选系统观察，不用候选响应直接服务用户。",
+    "example": "将脱敏查询镜像到新版搜索，离线比较两个响应。",
+    "note": "镜像路径也可能写入或收费；隔离副作用后再试。",
+    "related": [
+      "旁路",
+      "双臂实验"
+    ]
+  },
+  {
+    "term": "游标",
+    "pinyin": "yóu biāo",
+    "english": "cursor; continuation token",
+    "category": "数据",
+    "plain": "留下一个书签，下回从这儿继续。",
+    "definition": "客户端用一个位置标识或不透明凭证续读结果。",
+    "example": "读完日志第 2 页后保存续读令牌，重连时把它交回接口。",
+    "note": "更新数据时是否会跳过或重读内容，要看协议定义。",
+    "related": [
+      "句柄",
+      "水位"
+    ]
+  },
+  {
+    "term": "语义一致性",
+    "pinyin": "yǔ yì yī zhì xìng",
+    "english": "semantic consistency",
+    "category": "协作写作",
+    "plain": "名字一样，还得真的指同一件事。",
+    "definition": "同一操作或状态跨组件时维持相同含义与可依赖条件。",
+    "example": "移动端和网页都把“已发送”定义为服务端确认接收，而不是用户已读。",
+    "note": "只统一字段名不足以统一成功条件。",
+    "related": [
+      "对齐",
+      "契约"
+    ]
+  },
+  {
+    "term": "在飞",
+    "pinyin": "zài fēi",
+    "english": "in flight; in-flight",
+    "category": "工作流",
+    "plain": "已经发出去，但还没等到结局。",
+    "definition": "描述开始处理但尚未达到应答、取消或其他终态的工作。",
+    "example": "关闭代理前等待已经转给上游的请求完成，排队的留给新实例。",
+    "note": "写清从哪个事件开始计数，以及什么时候扣减。",
+    "related": [
+      "排空",
+      "槽位"
+    ]
+  },
+  {
+    "term": "栅栏",
+    "pinyin": "zhà lán",
+    "english": "fencing; fencing token",
+    "category": "分布式",
+    "plain": "接任后，旧负责人拿旧凭据就写不进去了。",
+    "definition": "让资源端能拒绝失去所有权的执行者，常用可比较的新旧令牌。",
+    "example": "存储层收到令牌 12 后，不接受带令牌 11 的更改。",
+    "note": "令牌只有资源端真的检查时才有用；不是线程屏障。",
+    "related": [
+      "纪元",
+      "租约"
+    ]
+  },
+  {
+    "term": "状态漂移",
+    "pinyin": "zhuàng tài piāo yí",
+    "english": "state drift; configuration drift",
+    "category": "数据",
+    "plain": "真实情况和记下来的情况越走越远。",
+    "definition": "实际状态、预期状态或相互复制的视图在运行中产生分歧。",
+    "example": "集群实际只剩两台节点，资产面板仍显示三台，复核后同步最新状态。",
+    "note": "修复前先确定以谁为准，并检查期间有没有更新。",
+    "related": [
+      "单一事实源",
+      "台账"
+    ]
+  },
+  {
+    "term": "租约",
+    "pinyin": "zū yuē",
+    "english": "lease",
+    "category": "分布式",
+    "plain": "先借你一段时间，到期再续，否则可以交给别人。",
+    "definition": "限制资源归属或操作资格的时间范围，通常通过续期保持有效。",
+    "example": "视频任务暂由一个执行器处理，超时未续租时才允许另一个接管。",
+    "note": "旧执行器可能还活着；关键写入要能拒绝已失效的持有者。",
+    "related": [
+      "栅栏",
+      "纪元"
+    ]
+  }
+]

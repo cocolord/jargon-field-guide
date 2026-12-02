@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="工程术语口袋书：用中文、拼音或英文快速查找工程术语。">
+<title>工程术语口袋书</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a href="#detail" class="skip">跳过目录，阅读词条</a>
+<header class="top"><a class="brand" href="?">工程术语口袋书</a><div><button id="share-site" type="button">分享词典</button> <a id="suggest" class="action" hidden>提交词条</a></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="book-title">
+<div><p class="eyebrow">THE ENGINEERING FIELD GUIDE</p><h1 id="book-title">这话怎么说？</h1><p class="intro">从发布计划到故障复盘，把工程术语换成能听懂、能照做的话。</p></div>
+<div class="stamp" aria-hidden="true">FIELD<br>NOTES <b id="total"></b></div>
+</section>
+<section class="filters" aria-label="查找词条">
+<label for="search">查词 <kbd>/</kbd></label>
+<div class="searchrow"><input id="search" type="search" placeholder="例：墓碑、mubei、mb、tombstone" autocomplete="off"><button id="random" type="button">随机一词</button></div>
+<div id="letters" class="letters" role="group" aria-label="按拼音首字母筛选"></div>
+</section>
+<div class="columns"><aside aria-label="词条目录"><div class="listhead"><h2>词条目录</h2><span id="count" role="status"></span></div><nav id="words" aria-label="匹配词条"></nav></aside>
+<article id="detail" aria-label="词条解释" tabindex="-1"></article></div>
+<section class="note"><h2>试试改写整句话</h2><p class="before">“节点排空后再切流，失败时走降级分支并做结果复核。”</p><p><strong>换个说法：</strong>先停止给这台机器分配新请求，等手头请求处理完；切换失败就用备用服务，最后抽查一次结果。</p></section>
+</main>
+<footer><span>工程术语口袋书</span> <a href="#main" id="backtop">回到顶部 ↑</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>请开启 JavaScript 以浏览词条。</noscript>
+</body></html>
