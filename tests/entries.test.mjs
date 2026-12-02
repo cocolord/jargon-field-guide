@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {entries,byTerm,byId,nearby,search,choose,ordered} from '../entries.mjs';
-test('41 individually authored entries with valid deep links and related terms',()=>{
+test('41 entries with valid deep links and related terms',()=>{
   assert.equal(entries.length,41);
   assert.equal(byTerm.size,41);assert.equal(byId.size,41);
   for (const e of entries){
     assert.match(e.id,/^[a-z]+(?:-[a-z]+)*$/);
-    for(const k of ['plain','definition','english','example','note'])assert.ok(e[k]);
+    for(const k of ['plain','definition','english','example','translation','note'])assert.ok(e[k]);
+    assert.match(e.example,/^“.+”$/u);
     for(const related of e.related)assert.ok(byTerm.has(related));
   }
 });

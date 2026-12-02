@@ -66,7 +66,7 @@ function renderEntry() {
   bar.append(el('span',current.category,{class:'badge'}),share);
   const plain=el('section','',{class:'plain'});plain.append(el('span','用大白话说'),el('strong',current.plain));
   root.append(bar,el('h2',current.term,{class:'entry-title'}),el('p',current.pinyin+'  /  '+current.english,{class:'minor'}),plain,
-    section('定义',current.definition),section('场景示例',current.example),section('用词提醒',current.note));
+    section('定义',current.definition),section('例句',current.example),section('译文',current.translation),section('用词提醒',current.note));
   const related=el('section','',{class:'sub'});const links=el('div','',{class:'links'});
   for(const name of current.related){const entry=byTerm.get(name); if(entry) links.append(wordLink(entry));}
   related.append(el('h3','相关词条'),links);root.append(related);
